@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>私房書架｜台版漫畫藏書錄</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --paper: #FDFBF7;
+      --ink: #2C2A27;
+      --muted: #7B746B;
+      --line: #E2DBD0;
+      --accent: #7A5C43;
+      --alert: #B85D43;
+      --done: #5C7457;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans TC', sans-serif;
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    header {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 44px 20px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .subtitle {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 28px;
+      margin: 6px 0 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .stats { display: flex; gap: 16px; }
+    .stats b { color: var(--ink); font-family: 'Noto Serif TC', serif; }
+    .controls {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .tab {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab.active, .tab:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .search-box {
+      margin-left: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+      width: 200px;
+    }
+    .grid {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(44, 42, 39, 0.06);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .pub-tag {
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 1px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .card h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 18px;
+      margin: 0;
+      line-height: 1.4;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .badge.missing { background: #F7EAE6; color: var(--alert); font-weight: 500; }
+    .badge.complete { background: #EBF0E9; color: var(--done); }
+    .card-bottom {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .card-bottom strong { color: var(--ink); font-weight: 500; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 31, 28, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 26px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+    .modal-header h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 22px;
+      margin: 0;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .vol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .vol-btn {
+      padding: 8px 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .vol-btn.owned {
+      background: var(--accent);
+      color: #FFF;
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+    .vol-btn.missing {
+      border-color: var(--alert);
+      color: var(--alert);
+      background: #FFF9F7;
+    }
+    .section-title {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 18px 0 8px;
+      font-weight: 500;
+    }
+    .extra-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--bg);
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .note-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      resize: vertical;
+      min-height: 64px;
+    }
+    .action-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="subtitle">Personal Manga Archive · Taiwan Edition</div>
+    <h1>私房書架．藏書手札</h1>
+    <div class="meta-bar">
+      <div class="stats" id="statsBar">載入書庫中...</div>
+      <div>台版進度同步日：<span id="syncDate">-</span></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button class="tab active" data-filter="all">全部作品</button>
+    <button class="tab" data-filter="missing">待補齊／有新刊</button>
+    <button class="tab" data-filter="complete">已追平台版</button>
+    <button class="tab" data-filter="ongoing">連載中</button>
+    <input class="search-box" id="searchInput" type="text" placeholder="搜尋作品或出版社..." />
+  </div>
+
+  <main class="grid" id="bookGrid"></main>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script>
+    let baseData = null;
+    let userState = JSON.parse(localStorage.getItem('manga_user_state_v1') || '{}');
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    async function init() {
+      const res = await fetch('./books.json?t=' + Date.now());
+      baseData = await res.json();
+      document.getElementById('syncDate').textContent = baseData.lastUpdated;
+      render();
+    }
+
+    function getMergedSeries() {
+      return baseData.series.map(item => {
+        const saved = userState[item.id] || {};
+        const ownedVols = saved.ownedVols || item.ownedVols;
+        const note = saved.note !== undefined ? saved.note : item.note;
+        const missingVols = [];
+        for (let v = 1; v <= item.twLatestVol; v++) {
+          if (!ownedVols.includes(v)) missingVols.push(v);
+        }
+        return { ...item, ownedVols, note, missingVols };
+      });
+    }
+
+    function saveUserState(id, ownedVols, note) {
+      userState[id] = { ownedVols, note };
+      localStorage.setItem('manga_user_state_v1', JSON.stringify(userState));
+      render();
+    }
+
+    function render() {
+      const list = getMergedSeries();
+      const totalOwned = list.reduce((sum, s) => sum + s.ownedVols.length, 0);
+      const needUpdateCount = list.filter(s => s.missingVols.length > 0).length;
+
+      document.getElementById('statsBar').innerHTML = `
+        <span>收錄作品 <b>${list.length}</b> 部</span>
+        <span>本篇藏書 <b>${totalOwned}</b> 冊</span>
+        <span>待補／新刊 <b>${needUpdateCount}</b> 部</span>
+      `;
+
+      const filtered = list.filter(s => {
+        if (currentFilter === 'missing' && s.missingVols.length === 0) return false;
+        if (currentFilter === 'complete' && s.missingVols.length > 0) return false;
+        if (currentFilter === 'ongoing' && s.status !== '連載中') return false;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          return s.title.toLowerCase().includes(q) || s.publisher.toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('bookGrid');
+      grid.innerHTML = filtered.map(s => {
+        const hasMissing = s.missingVols.length > 0;
+        const badgeText = hasMissing
+          ? `缺 ${s.missingVols.length} 集（第 ${s.missingVols.join('、')} 集）`
+          : `✓ 已追平台版（${s.status}）`;
+        return `
+          <article class="card" onclick="openModal('${s.id}')">
+            <div>
+              <div class="card-top">
+                <h2>${s.title}</h2>
+                <span class="pub-tag">${s.publisher}</span>
