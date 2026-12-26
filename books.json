@@ -1,0 +1,231 @@
+{
+  "lastUpdated": "2026-12-27",
+  "series": [
+    {
+      "id": "frieren",
+      "title": "葬送的芙莉蓮",
+      "searchKeyword": "葬送的芙莉蓮",
+      "publisher": "東立",
+      "category": "奇幻冒險",
+      "status": "連載中",
+      "twLatestVol": 15,
+      "ownedVols": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "extras": [
+        { "name": "小說 葬送的芙莉蓮～前奏～", "owned": "1-2", "twLatest": "2" },
+        { "name": "精裝炫亮明信片書", "owned": "I-II", "twLatest": "II" },
+        { "name": "TV動畫副讀本", "owned": "1-2", "twLatest": "2" },
+        { "name": "公式漫迷手冊", "owned": "全", "twLatest": "全" }
+      ],
+      "note": ""
+    },
+    {
+      "id": "kindergarten-wars",
+      "title": "幼稚園WARS",
+      "searchKeyword": "幼稚園WARS",
+      "publisher": "尖端",
+      "category": "動作喜劇",
+      "status": "連載中",
+      "twLatestVol": 8,
+      "ownedVols": [1, 2, 3, 4, 5, 6, 7, 8],
+      "extras": [],
+      "note": ""
+    },
+    {
+      "id": "witch-hat",
+      "title": "魔法帽的工作室",
+      "searchKeyword": "魔法帽的工作室",
+      "publisher": "四季出版",
+      "category": "奇幻日常",
+      "status": "連載中",
+      "twLatestVol": 10,
+      "ownedVols": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "extras": [],
+      "note": ""
+    },
+    {
+      "id": "gokurakugai",
+      "title": "極樂街",
+      "searchKeyword": "極樂街",
+      "publisher": "尖端",
+      "category": "奇幻戰鬥",
+      "status": "連載中",
+      "twLatestVol": 6,
+      "ownedVols": [1, 2, 3, 4, 5, 6],
+      "extras": [],
+      "note": ""
+    },
+    {
+      "id": "hyoukaku-seiun",
+      "title": "冰核星殞",
+      "searchKeyword": "冰核星殞",
+      "publisher": "東立",
+      "category": "蒸氣奇幻",
+      "status": "連載中",
+      "twLatestVol": 1,
+      "ownedVols": [1],
+      "extras": [],
+      "note": "作者：冬堂誠"
+    },
+    {
+      "id": "jugatsudo",
+      "title": "十月堂舊書事",
+      "searchKeyword": "十月堂舊書事",
+      "publisher": "台灣角川",
+      "category": "文青療癒",
+      "status": "連載中",
+      "twLatestVol": 3,
+      "ownedVols": [1, 2, 3],
+      "extras": [],
+      "note": "作者：兒島青"
+    },
+    {
+      "id": "onban-kiko",
+      "title": "音盤紀行",
+      "searchKeyword": "音盤紀行",
+      "publisher": "尖端",
+      "category": "音樂療癒",
+      "status": "連載中",
+      "twLatestVol": 3,
+      "ownedVols": [1, 2, 3],
+      "extras": [],
+      "note": "作者：毛塚了一郎"
+    },
+    {
+      "id": "ggg",
+      "title": "GGG",
+      "searchKeyword": "GGG 加太潤一",
+      "publisher": "台灣角川",
+      "category": "動作日常",
+      "status": "連載中",
+      "twLatestVol": 1,
+      "ownedVols": [1],
+      "extras": [],
+      "note": "作者：加太潤一"
+    },
+    {
+      "id": "haikyu",
+      "title": "排球少年！！",
+      "searchKeyword": "排球少年",
+      "publisher": "東立",
+      "category": "熱血運動",
+      "status": "已完結",
+      "twLatestVol": 45,
+      "ownedVols": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45],
+      "extras": [],
+      "note": "全套制霸"
+    },
+    {
+      "id": "mashle",
+      "title": "肌肉魔法使-MASHLE-",
+      "searchKeyword": "肌肉魔法使",
+      "publisher": "東立",
+      "category": "搞笑戰鬥",
+      "status": "已完結",
+      "twLatestVol": 18,
+      "ownedVols": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],
+      "extras": [
+        { "name": "公式漫迷手冊 馬修．班地德與記錄之書", "owned": "全", "twLatest": "全" }
+      ],
+      "note": ""
+    },
+    {
+      "id": "kaiju-8",
+      "title": "怪獸8號",
+      "searchKeyword": "怪獸8號",
+      "publisher": "長鴻",
+      "category": "科幻戰鬥",
+      "status": "已完結",
+      "twLatestVol": 16,
+      "ownedVols": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],
+      "extras": [
+        { "name": "怪獸8號 side B", "owned": "1-2", "twLatest": "2(完)" },
+        { "name": "特別篇 保科特休日小冊子", "owned": "全", "twLatest": "全" }
+      ],
+      "note": ""
+    },
+    {
+      "id": "spy-family",
+      "title": "SPY×FAMILY 間諜家家酒",
+      "searchKeyword": "間諜家家酒",
+      "publisher": "東立",
+      "category": "家庭喜劇",
+      "status": "連載中",
+      "twLatestVol": 17,
+      "ownedVols": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],
+      "extras": [],
+      "note": ""
+    },
+    {
+      "id": "shinobigoto",
+      "title": "忍者祕事",
+      "searchKeyword": "忍者祕事",
+      "publisher": "東立",
+      "category": "現代忍者",
+      "status": "連載中",
+      "twLatestVol": 7,
+      "ownedVols": [1, 2, 3, 4, 5, 6, 7],
+      "extras": [],
+      "note": ""
+    },
+    {
+      "id": "mha",
+      "title": "我的英雄學院",
+      "searchKeyword": "我的英雄學院",
+      "publisher": "東立",
+      "category": "王道英雄",
+      "status": "已完結",
+      "twLatestVol": 42,
+      "ownedVols": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,34,36,37,38,39,40],
+      "extras": [],
+      "note": "待補齊：第 30、33、35、41、42 集"
+    },
+    {
+      "id": "ichi-the-witch",
+      "title": "魔男伊奇",
+      "searchKeyword": "魔男伊奇",
+      "publisher": "東立",
+      "category": "魔法狩獵",
+      "status": "連載中",
+      "twLatestVol": 8,
+      "ownedVols": [1, 2, 3, 4, 5, 6, 7, 8],
+      "extras": [],
+      "note": ""
+    },
+    {
+      "id": "phantom-busters",
+      "title": "惡靈剋星",
+      "searchKeyword": "惡靈剋星",
+      "publisher": "東立",
+      "category": "超自然喜劇",
+      "status": "連載中",
+      "twLatestVol": 7,
+      "ownedVols": [1, 2, 3, 4, 5, 6, 7],
+      "extras": [],
+      "note": ""
+    },
+    {
+      "id": "polar-opposites",
+      "title": "相反的你和我",
+      "searchKeyword": "相反的你和我",
+      "publisher": "尖端",
+      "category": "青春戀愛",
+      "status": "已完結",
+      "twLatestVol": 8,
+      "ownedVols": [5, 6, 7, 8],
+      "extras": [],
+      "note": "待補齊：第 1～4 集"
+    },
+    {
+      "id": "someone-hertz",
+      "title": "深夜心頻率",
+      "searchKeyword": "深夜心頻率",
+      "publisher": "東立",
+      "category": "青春廣播",
+      "status": "連載中",
+      "twLatestVol": 3,
+      "ownedVols": [1, 2],
+      "extras": [],
+      "note": "台版第3集已上市！"
+    }
+  ]
+}
